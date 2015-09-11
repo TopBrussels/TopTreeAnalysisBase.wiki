@@ -19,4 +19,4 @@ _The MultiSamplePlot constructor syntax is similar to a standard TH1F; here "MET
 
 _The MSPlot should be filled inside a loop over the datasets, and a loop over the events of the current dataset_
      MSPlot["MET"]->Fill(mets[0]->Et(), datasets[d], true, Luminosity*scaleFactor);
-_For MC datasets, one should be careful that the Luminosity is specified in the same units as the 'equivalent luminosity' specified in the Dataset object via the xml file 'EqLumi' element. The equivalent luminosity is defined as the number of events of the toptree without prerselection divided by the cross section_
+_For MC datasets, one should be careful that the Luminosity is specified in the same units as the 'equivalent luminosity' specified in the Dataset object via the xml file 'EqLumi' element. The equivalent luminosity is defined as the number of events of the toptree without prerselection divided by the cross section._
