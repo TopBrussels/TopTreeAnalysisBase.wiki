@@ -4,9 +4,9 @@
 
 **Disclaimer: wiki under construction**
 
-_Below you can find a brief explanation of the basic use the MultiSamplePlot class in a TopTree analysis macro._
-
 ### Using the class in a macro
+
+_Below you can find a brief explanation of the basic use the MultiSamplePlot class in a TopTree analysis macro._
 
 Create a map of MultiSamplePlot objects and define an MSPlot given a vector of Dataset objects, for example read from an xml file:
 
