@@ -6,7 +6,7 @@
 
 Below you can find a brief explanation of the basic use the MultiSamplePlot class in a TopTree analysis macro.
 
-_Create a map ofMultiSamplePlot objects and define an MSPlot_
+_Create a map of MultiSamplePlot objects and define an MSPlot_
 
      map<string,MultiSamplePlot*> MSPlot;
      MSPlot["MS_MET_mu"] = new MultiSamplePlot(datasetsMu,"MET", 30, 0, 300, "Missing transverse energy (GeV)");
