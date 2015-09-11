@@ -6,6 +6,8 @@
 
 _Below you can find a brief explanation of the basic use the MultiSamplePlot class in a TopTree analysis macro._
 
+### Using the class in a macro
+
 Create a map of MultiSamplePlot objects and define an MSPlot given a vector of Dataset objects, for example read from an xml file:
 
      map<string,MultiSamplePlot*> MSPlot;
@@ -50,14 +52,20 @@ Writing like this means the MultiSamplePlot style is configured with some boolea
     bool addErrorBand = false; //display an error band around the stacked SM MC on the main canvas
     bool addRatioErrorBand = false; //display an error band on the ratio plot below the main canvas
     bool ErrorBandAroundTotalInput = false; //false means 
-    string errorbandfile = "VLQSearch_ErrorBand/ErrorBandFile_15Jul15.root";  //a root file containing "error bands" to be superimposed around the stacked SM MC. This root file can be produced with e.g. the macro CreateErrorBands.cc
+    string errorbandfile = "VLQSearch_ErrorBand/ErrorBandFile_15Jul15.root";  //a root file containing "error bands" to be superimposed around the stacked SM MC. This root file can be produced with e.g. the macro CreateErrorBands.cc, see dedicated section below
     int scaleNPSignal = 20; //determines the factor with which the new physics signal samples are scaled, only on the canvas (note that the TH1F histogram in the MSPlot output root file itself!)
     bool savePNG = false; //automatically save png files of MSPlots.
 
-Some features of the class one has to take into account to understand what is plotted:
+### Some features of the class one has to take into account to understand what is plotted
+
 - 'Real data' should be specified in the xml file with name starting with "Data", "data" or "DATA". This is an identifier that will be recognized in the class to display it as black dots with error bars, and superimposed to the stacked MC
 - other SM MC (or data-driven estimations) can be named as you wish, and will be stacked on top of each other. The "title" in the dataset configuration in the xml file will be the one shown in the legend. Important: all samples with the exact same "title", whatever their "names", will be merged together and get one legend entry. In this way you can group for example the different single top samples into one single-top entry. Note that this merging is only done on the canvas, the histograms in the MSPlot output root file are unmerged.
 - If you want to _overlay_ for example a new physics process, instead of stacking it to the SM MC, you can do so by giving the sample a "name" in the xml config starting with "NP_overlay_". If instead you want to run on new physics signal but just not display them on the canvas, you specify them with a "name" in the xml config starting with "NP_".
 - check out some extra functions (to display text on the canvas, ...) in the MultiSamplePlot.h header file
  
+### Error bands
+
+The macro CreateErrorBands.cc is an example macro to create "error bands" given nominal and systematic shapes of all processes. The produced file with error bands can be passed to the MultiSamplePlot objects in the actual analysis/plotting macro.
+
+
 
