@@ -2,9 +2,10 @@
 
 ## MultiSamplePlot
 
-**Wiki under construction**
+**Disclaimer: wiki under construction**
 
-Below is a brief explanation of the basic use the class.
+Below you can find a brief explanation of the basic use the MultiSamplePlot class in a TopTree analysis macro.
+
 _Create a map ofMultiSamplePlot objects and define an MSPlot_
 
      map<string,MultiSamplePlot*> MSPlot;
