@@ -4,6 +4,9 @@
 
 **Disclaimer: wiki under construction**
 
+### General Functionality
+The MultiSamplePlot class is a rather complicated class code-wise, but flexible enough for most user cases such that it is normally not needed to understand what is 'under the hood'. It provides a way to superimpose data, stacked Standard Model processes and overlay new physics processes. Data/MC ratio plots and error bands around the nominal SM histogram can be drawn as well. Canvases are written with regular 'luminosity normalized' plots (SM MC normalized to the data luminosity) are written, as well as 'area normalized' plots (SM MC normalized to the total number of events in data); both in linear and log scale. Additional user-specified texts can be written on the canvases.
+
 ### Using the class in a TopTree analysis macro
 
 Create a map of MultiSamplePlot objects and define an MSPlot given a vector of Dataset objects, for example read from an xml file:
@@ -32,7 +35,7 @@ At the end of your macro, you can 'draw' and 'write' your MultiSamplePlots map l
         temp->showNumberEntries(showEntriesLegend);
         temp->setPreliminary(setCMSPrelim);
         if(!runonData) temp->setDataLumi(Luminosity); //in order to set the data luminosity text even if you don't run on data...				
-        temp->setErrorBandFile(errorbandfile,dosystfile);
+        temp->setErrorBandFile(errorbandfile, dosystfile);
         temp->Draw(name,RatioType, addRatioErrorBand, addErrorBand, ErrorBandAroundTotalInput, scaleNPSignal); 				
         temp->Write(fout, name, savePNG, outputDirectory, "png");
     }
