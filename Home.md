@@ -47,6 +47,7 @@ Writing like this means the MultiSamplePlot style is configured with some boolea
     bool addRatioErrorBand = false; //display an error band on the ratio plot below the main canvas
     bool ErrorBandAroundTotalInput = false; //false means 
     string errorbandfile = "VLQSearch_ErrorBand/ErrorBandFile_15Jul15.root";  //a root file containing "error bands" to be superimposed around the stacked SM MC. This root file can be produced with e.g. the macro CreateErrorBands.cc, see dedicated section below
+    bool dosystfile = false; //if false, an input errorband file will be expected where already the bands (=difference between syst shifted and nominals) are inside, like produced with e.g. the macro CreateErrorBands.cc, while if this boolean is true, an input file will be expected with systematic shifted (1 'systematic' only) distributions and the difference will be calculated inside MSPlot
     int scaleNPSignal = 20; //determines the factor with which the new physics signal samples are scaled, only on the canvas (note that the TH1F histogram in the MSPlot output root file itself!)
     bool savePNG = false; //automatically save png files of MSPlots.
 
