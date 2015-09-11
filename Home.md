@@ -21,7 +21,7 @@ The MSPlot as constructed above should be filled inside a loop over the datasets
 
      MSPlot["MET"]->Fill(mets[0]->Et(), datasets[d], true, Luminosity*scaleFactor);
 
-For MC datasets, one should be careful that the Luminosity is specified in the same units as the 'equivalent luminosity' specified in the Dataset object via the xml file 'EqLumi' element. The equivalent luminosity EqLumi is defined as the number of events of the toptree without prerselection divided by the cross section.
+For MC datasets, one should be careful that for proper scaling of the sample, the Luminosity should be specified in the same units as the equivalent luminosity 'EqLumi' specified in the Dataset object via the xml file 'EqLumi' element. The equivalent luminosity is defined as the number of events of the toptree without prerselection divided by the cross section and has to be put in by hand by the user. Note that like this, the 'xsection' specified in the xml file is _not_ used directly in the scaling of samples!
 
 At the end of your macro, you can 'draw' and 'write' the MultiSamplePlots like
 
@@ -59,6 +59,7 @@ Writing like this means the MultiSamplePlot style is configured with some boolea
 - 'Real data' should be specified in the xml file with name starting with "Data", "data" or "DATA". This is an identifier that will be recognized in the class to display it as black dots with error bars, and superimposed to the stacked MC
 - other SM MC (or data-driven estimations) can be named as you wish, and will be stacked on top of each other. The "title" in the dataset configuration in the xml file will be the one shown in the legend. Important: all samples with the exact same "title", whatever their "names", will be merged together and get one legend entry. In this way you can group for example the different single top samples into one single-top entry. Note that this merging is only done on the canvas, the histograms in the MSPlot output root file are unmerged.
 - If you want to _overlay_ for example a new physics process, instead of stacking it to the SM MC, you can do so by giving the sample a "name" in the xml config starting with "NP_overlay_". If instead you want to run on new physics signal but just not display them on the canvas, you specify them with a "name" in the xml config starting with "NP_".
+- the color, line style (e.g. solid or dashed) and line width to be displayed in the MSPlot is configured in the xml file by the 'color', 'ls' and 'lw' elements, respectively. Note that the line style and width are only relevant for overlayed processes (like new physics samples), as regular SM MC is drawn as a filled histogram.
 - check out some extra functions (to display text on the canvas, ...) in the MultiSamplePlot.h header file
  
 ### Error bands
