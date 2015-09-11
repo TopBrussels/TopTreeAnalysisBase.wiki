@@ -4,9 +4,9 @@
 
 **Disclaimer: wiki under construction**
 
-Below you can find a brief explanation of the basic use the MultiSamplePlot class in a TopTree analysis macro.
+_Below you can find a brief explanation of the basic use the MultiSamplePlot class in a TopTree analysis macro._
 
-_Create a map of MultiSamplePlot objects and define an MSPlot given a vector of Dataset objects, for example read from an xml file_
+Create a map of MultiSamplePlot objects and define an MSPlot given a vector of Dataset objects, for example read from an xml file:
 
      map<string,MultiSamplePlot*> MSPlot;
      string xmlFileName = "config/Run2SingleLepton_samples.xml";
@@ -15,10 +15,49 @@ _Create a map of MultiSamplePlot objects and define an MSPlot given a vector of 
      treeLoader.LoadDatasets (datasets, xmlfile);
      MSPlot["MS_MET_mu"] = new MultiSamplePlot(datasets,"MET", 30, 0, 300, "Missing transverse energy (GeV)");
 
-_The MultiSamplePlot constructor syntax is similar to a standard TH1F; here "MET" is the name of the MSPlot, and "Missing transverse energy (GeV)" the title that will be displayed on the x axis. The numbers in between represent the number of bins and the range on the x axis._
+The MultiSamplePlot constructor syntax is similar to a standard TH1F; here "MET" is the name of the MSPlot, and "Missing transverse energy (GeV)" the title that will be displayed on the x axis. The numbers in between represent the number of bins and the range on the x axis. (Note that there are also MSPlot constructors which take vectors of histograms as input.)
 
-_The MSPlot should be filled inside a loop over the datasets, and a loop over the events of the current dataset_
+The MSPlot should be filled inside a loop over the datasets, and a loop over the events of the current dataset
 
      MSPlot["MET"]->Fill(mets[0]->Et(), datasets[d], true, Luminosity*scaleFactor);
 
-_For MC datasets, one should be careful that the Luminosity is specified in the same units as the 'equivalent luminosity' specified in the Dataset object via the xml file 'EqLumi' element. The equivalent luminosity is defined as the number of events of the toptree without prerselection divided by the cross section._
+For MC datasets, one should be careful that the Luminosity is specified in the same units as the 'equivalent luminosity' specified in the Dataset object via the xml file 'EqLumi' element. The equivalent luminosity is defined as the number of events of the toptree without prerselection divided by the cross section.
+
+At the end of your macro, you can 'draw' and 'write' the MultiSamplePlots like
+
+    for(map<string,MultiSamplePlot*>::const_iterator it = MSPlot.begin(); it != MSPlot.end(); it++)
+    {
+        MultiSamplePlot *temp = it->second;
+        string name = it->first;
+        temp->showNumberEntries(showEntriesLegend);
+        temp->setPreliminary(setCMSPrelim);
+	if(!foundMu && !foundEl)
+	{
+              if(hasEnding(name,"_mu")) temp->setDataLumi(LuminosityMu); //if not run on data...
+              if(hasEnding(name,"_el")) temp->setDataLumi(LuminosityEl); //if not run on data...
+        }				
+        temp->setErrorBandFile(errorbandfile);
+	temp->Draw(name,RatioType, addRatioErrorBand, addErrorBand, ErrorBandAroundTotalInput, scaleNPSignal); 				
+	temp->Write(fout, name, savePNG, outputDirectory, "png");
+    }
+    
+Writing like this means the MultiSamplePlot style is configured with some booleans that you can specify in the beginning of your macro:
+
+    //MultiSamplePlot options
+    bool showEntriesLegend = false; //to show number of (weighted) events of the samples in the legend
+    bool setCMSPrelim = false; //if true, will display "CMS Preliminary", otherwise "CMS"
+    int RatioType = 0; //0: no ratio plot, 1: ratio = data/MC, 2: ratio = (data-MC)/MC
+    bool addErrorBand = false; //display an error band around the stacked SM MC on the main canvas
+    bool addRatioErrorBand = false; //display an error band on the ratio plot below the main canvas
+    bool ErrorBandAroundTotalInput = false; //false means 
+    string errorbandfile = "VLQSearch_ErrorBand/ErrorBandFile_15Jul15.root";  //a root file containing "error bands" to be superimposed around the stacked SM MC. This root file can be produced with e.g. the macro CreateErrorBands.cc
+    int scaleNPSignal = 20; //determines the factor with which the new physics signal samples are scaled, only on the canvas (note that the TH1F histogram in the MSPlot output root file itself!)
+    bool savePNG = false; //automatically save png files of MSPlots.
+
+Some features of the class one has to take into account to understand what is plotted:
+- 'Real data' should be specified in the xml file with name starting with "Data", "data" or "DATA". This is an identifier that will be recognized in the class to display it as black dots with error bars, and superimposed to the stacked MC
+- other SM MC (or data-driven estimations) can be named as you wish, and will be stacked on top of each other. The "title" in the dataset configuration in the xml file will be the one shown in the legend. Important: all samples with the exact same "title", whatever their "names", will be merged together and get one legend entry. In this way you can group for example the different single top samples into one single-top entry. Note that this merging is only done on the canvas, the histograms in the MSPlot output root file are unmerged.
+- If you want to _overlay_ for example a new physics process, instead of stacking it to the SM MC, you can do so by giving the sample a "name" in the xml config starting with "NP_overlay_". If instead you want to run on new physics signal but just not display them on the canvas, you specify them with a "name" in the xml config starting with "NP_".
+- check out some extra functions (to display text on the canvas, ...) in the MultiSamplePlot.h header file
+ 
+
