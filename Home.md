@@ -17,7 +17,7 @@ Create a map of MultiSamplePlot objects and define an MSPlot given a vector of D
 
 The MultiSamplePlot constructor syntax is similar to a standard TH1F; here "MET" is the name of the MSPlot, and "Missing transverse energy (GeV)" the title that will be displayed on the x axis. The numbers in between represent the number of bins and the range on the x axis. (Note that there is also an MSPlot constructor which take vectors of histograms as input, which is useful when your input is just histograms from an earlier run and you are not looping over events.) Check the MultiSamplePlot.h header to see how one can specify the y axis label and some additional text you want to display on the canvas. 
 
-The MSPlot should be filled inside a loop over the datasets, and a loop over the events of the current dataset
+The MSPlot as constructed above should be filled inside a loop over the datasets, and a loop over the events of the current dataset
 
      MSPlot["MET"]->Fill(mets[0]->Et(), datasets[d], true, Luminosity*scaleFactor);
 
