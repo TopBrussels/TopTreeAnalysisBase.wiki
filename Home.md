@@ -37,7 +37,7 @@ At the end of your macro, you can 'draw' and 'write' your MultiSamplePlots map l
         temp->Write(fout, name, savePNG, outputDirectory, "png");
     }
     
-Writing like this means the MultiSamplePlot style is configured with some booleans that you can specify in the beginning of your macro:
+Writing like this means the MultiSamplePlot style is configured with some booleans that you can specify in the beginning of your macro. 
 
     //MultiSamplePlot options
     bool showEntriesLegend = false; //to show number of (weighted) events of the samples in the legend
@@ -46,10 +46,22 @@ Writing like this means the MultiSamplePlot style is configured with some boolea
     bool addErrorBand = false; //display an error band around the stacked SM MC on the main canvas
     bool addRatioErrorBand = false; //display an error band on the ratio plot below the main canvas
     bool ErrorBandAroundTotalInput = false; //false means that the error band is displayed around the nominal that was used to calculate it, this is the usual thing to do. true means that you take this error band and put it around the total SM MC that you happen to run on now (can be e.g. the nominal but shifted with a factor, and so then the error band gets shifted along)
-    string errorbandfile = "VLQSearch_ErrorBand/ErrorBandFile_15Jul15.root";  //a root file containing "error bands" to be superimposed around the stacked SM MC. This root file can be produced with e.g. the macro CreateErrorBands.cc, see dedicated section below
-    bool dosystfile = false; //if false, an input errorband file will be expected where already the bands (=difference between syst shifted and nominals) are inside, like produced with e.g. the macro CreateErrorBands.cc, while if this boolean is true, an input file will be expected with systematic shifted (1 'systematic' only) distributions and the difference will be calculated inside MSPlot
+    string errorbandfile = "ErrorBands/ErrorBandFile_15Jul15.root";  //a root file containing systematically shifted distributions to create error bands around the stacked SM MC. See dedicated discussion section below.
     int scaleNPSignal = 20; //determines the factor with which the new physics signal samples are scaled, only on the canvas (note that the TH1F histogram in the MSPlot output root file itself!)
     bool savePNG = false; //automatically save png files of MSPlots.
+
+Drawing error bands is rather complicated, so is discussed here separately:
+
+Two ways to produce the error bars are supported in MultiSamplePlot:
+
+1. The user has produced a root file with systematic shifted histograms, in the form of histograms that can directly be used as 'up' and 'down' direction of the error bands, above and below the total nominal SM distribution bins, respectively. An example macro that produces such a format of error band is TopBrussels/FCNCAnalysis/CreateErrorBands.cc, given nominal and all specified systematic shapes of all specified processes. The produced file ("errorbandfile") with error bands can then be passed to the MultiSamplePlot objects in the actual analysis/plotting macro by setting the boolean dosystfile = false in temp->setErrorBandFile(errorbandfile,dosystfile);
+
+2. The user has produced a root file with systematic shifted histograms, in the form of histograms where the 'up' and 'down' variations are not necessarily above and below the total nominal SM distribution bins, respectively. This would for instance be a situation when you have only 1 dominating systematics and you want to ignore the other systematics. The produced file ("errorbandfile") can then be passed to the MultiSamplePlot objects in the actual analysis/plotting macro by setting the boolean dosystfile = true in temp->setErrorBandFile(errorbandfile,dosystfile);
+
+Both options are supported for historical reasons, eventually only one standardized way could be implemented in the framework.
+
+The boolean ErrorBandAroundTotalInput only make sense if dosystfile = false in temp->setErrorBandFile(errorbandfile,dosystfile), so only for option 1 above. It indicates if the error band should be displayed around the nominal SM that was used to calculate the shifts. Setting the boolean to false would be the usual thing to do. Setting the boolean to true however, means that you take this error band and put it around the total SM MC that you happen to run on in your current run (can be e.g. the nominal but scaled with an additional factor, and so then the error band gets shifted along).
+
 
 ### Some features of the class one has to take into account to understand what is plotted
 
@@ -58,10 +70,7 @@ Writing like this means the MultiSamplePlot style is configured with some boolea
 - If you want to _overlay_ for example a new physics process, instead of stacking it to the SM MC, you can do so by giving the sample a "name" in the xml config starting with "NP_overlay_". If instead you want to run on new physics signal but just not display them on the canvas, you specify them with a "name" in the xml config starting with "NP_".
 - the color, line style (e.g. solid or dashed) and line width to be displayed in the MSPlot is configured in the xml file by the 'color', 'ls' and 'lw' elements, respectively. Note that the line style and width are only relevant for overlayed processes (like new physics samples), as regular SM MC is drawn as a filled histogram.
 - check out some extra functions (to display text on the canvas, ...) in the MultiSamplePlot.h header file
- 
-### Error bands
 
-The macro CreateErrorBands.cc is an example macro to create "error bands" given nominal and systematic shapes of all processes. The produced file with error bands can be passed to the MultiSamplePlot objects in the actual analysis/plotting macro.
 
 
 
