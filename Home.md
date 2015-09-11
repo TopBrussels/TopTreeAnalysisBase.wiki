@@ -31,10 +31,10 @@ At the end of your macro, you can 'draw' and 'write' your MultiSamplePlots map l
         string name = it->first;
         temp->showNumberEntries(showEntriesLegend);
         temp->setPreliminary(setCMSPrelim);
-	if(!foundData) temp->setDataLumi(Luminosity); //in order to set the data luminosity text even if you don't run on data...				
-        temp->setErrorBandFile(errorbandfile);
-	temp->Draw(name,RatioType, addRatioErrorBand, addErrorBand, ErrorBandAroundTotalInput, scaleNPSignal); 				
-	temp->Write(fout, name, savePNG, outputDirectory, "png");
+        if(!runonData) temp->setDataLumi(Luminosity); //in order to set the data luminosity text even if you don't run on data...				
+        temp->setErrorBandFile(errorbandfile,dosystfile);
+        temp->Draw(name,RatioType, addRatioErrorBand, addErrorBand, ErrorBandAroundTotalInput, scaleNPSignal); 				
+        temp->Write(fout, name, savePNG, outputDirectory, "png");
     }
     
 Writing like this means the MultiSamplePlot style is configured with some booleans that you can specify in the beginning of your macro:
