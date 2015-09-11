@@ -21,7 +21,7 @@ The MSPlot as constructed above should be filled inside a loop over the datasets
 
      MSPlot["MET"]->Fill(mets[0]->Et(), datasets[d], true, Luminosity*scaleFactor);
 
-For MC datasets, one should be careful that the Luminosity is specified in the same units as the 'equivalent luminosity' specified in the Dataset object via the xml file 'EqLumi' element. The equivalent luminosity is defined as the number of events of the toptree without prerselection divided by the cross section.
+For MC datasets, one should be careful that the Luminosity is specified in the same units as the 'equivalent luminosity' specified in the Dataset object via the xml file 'EqLumi' element. The equivalent luminosity EqLumi is defined as the number of events of the toptree without prerselection divided by the cross section.
 
 At the end of your macro, you can 'draw' and 'write' the MultiSamplePlots like
 
