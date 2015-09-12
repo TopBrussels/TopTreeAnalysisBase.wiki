@@ -22,7 +22,7 @@ The MSPlot as constructed above should be **filled** inside a loop over the data
 
 For MC datasets, one should be careful that for proper scaling of the sample, the Luminosity should be specified in the same units as the equivalent luminosity 'EqLumi' specified in the Dataset object via the xml file 'EqLumi' element. The equivalent luminosity is defined as the number of events of the toptree without prerselection divided by the cross section and has to be put in by hand by the user. Note that like this, the 'xsection' specified in the xml file is _not_ used directly in the scaling of samples!
 
-At the end of your macro, you can **'draw' and 'write'** your MultiSamplePlots map like
+At the end of your macro, you can **'draw'** and **'write'** your MultiSamplePlots map like
 
     for(map<string,MultiSamplePlot*>::const_iterator it = MSPlot.begin(); it != MSPlot.end(); it++)
     {
