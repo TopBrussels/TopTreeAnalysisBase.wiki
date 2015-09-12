@@ -36,7 +36,7 @@ At the end of your macro, you can **'draw'** and **'write'** your MultiSamplePlo
         temp->Write(fout, name, savePNG, outputDirectory, "png");
     }
     
-Writing like this means the **MultiSamplePlot options** is configured with some booleans/integers/strings that you can specify in the beginning of your macro. 
+Writing like this means the **MultiSamplePlot options** are configured with some booleans/integers/strings that you can specify in the beginning of your macro. 
 
     //MultiSamplePlot options
     bool showEntriesLegend = false; //to show number of (weighted) events of the samples in the legend
