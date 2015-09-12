@@ -52,7 +52,7 @@ Writing like this means the **MultiSamplePlot options** are configured with some
 
 Drawing **error bands** is rather complicated, so this functionality is discussed here separately:
 
-Two ways to produce the error bars are supported in MultiSamplePlot:
+Two ways to produce the error bands are supported in MultiSamplePlot:
 
 1. The user has produced a root file with systematic shifted histograms, in the form of histograms that can directly be used as 'up' and 'down' direction of the error bands, above and below the total nominal SM distribution bins, respectively. An example macro that produces such a format of error band is TopBrussels/FCNCAnalysis/CreateErrorBands.cc, given nominal and all specified systematic shapes of all specified processes. The produced file ("errorbandfile") with error bands can then be passed to the MultiSamplePlot objects in the actual analysis/plotting macro by setting the boolean dosystfile = false in temp->setErrorBandFile(errorbandfile,dosystfile);
 
