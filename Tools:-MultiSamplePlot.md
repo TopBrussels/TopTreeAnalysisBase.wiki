@@ -61,7 +61,7 @@ Both options are supported for historical reasons, eventually only one standardi
 The boolean ErrorBandAroundTotalInput only make sense if dosystfile = false in temp->setErrorBandFile(errorbandfile,dosystfile), so only for option 1 above. It indicates if the error band should be displayed around the nominal SM that was used to calculate the shifts. Setting the boolean to false would be the usual thing to do. Setting the boolean to true however, means that you take this error band and put it around the total SM MC that you happen to run on in your current run (can be e.g. the nominal but scaled with an additional factor, and hence the error band would get shifted along).
 
 
-### Class conventions
+### Conventions
 
 Here are some features the user should now in order to understand what to plot.
 
