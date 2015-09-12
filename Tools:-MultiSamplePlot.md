@@ -50,7 +50,7 @@ Writing like this means the MultiSamplePlot style is configured with some boolea
     int scaleNPSignal = 20; //determines the factor with which the new physics signal samples are scaled, only on the canvas (note that the TH1F histogram in the MSPlot output root file itself!)
     bool savePNG = false; //automatically save png files of MSPlots.
 
-Drawing error bands is rather complicated, so is discussed here separately:
+Drawing error bands is rather complicated, so this functionality is discussed here separately:
 
 Two ways to produce the error bars are supported in MultiSamplePlot:
 
