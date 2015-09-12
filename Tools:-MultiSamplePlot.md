@@ -45,7 +45,7 @@ Writing like this means the **MultiSamplePlot options** are configured with some
     bool ErrorBandAroundTotalInput = false; //see dedicated discussion below.
     string errorbandfile = "ErrorBands/ErrorBandFile_15Jul15.root";  //a root file containing systematically shifted distributions to create error bands around the stacked SM MC. See dedicated discussion below.
     bool dosystfile = false; //see dedicated discussion below.
-    int scaleNPSignal = 20; //determines the factor with which the new physics signal samples are scaled, only on the canvas (note that the TH1F histogram in the MSPlot output root file itself!)
+    int scaleNPSignal = 20; //determines the factor with which the new physics signal samples are scaled, only on the canvas (note that the TH1F histogram in the MSPlot output root file itself is not scaled with this factor!)
     bool savePNG = false; //automatically save png files of MSPlots.
 
 Drawing **error bands** is rather complicated, so this functionality is discussed here separately. Two ways to produce the error bands are supported for MultiSamplePlot:
