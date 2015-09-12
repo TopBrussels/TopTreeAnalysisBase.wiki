@@ -1,7 +1,7 @@
 **Disclaimer: wiki under construction**
 
 ### Introduction: general functionality
-The MultiSamplePlot class is a rather complicated class code-wise, but flexible enough for most user cases such that it is normally not needed to understand what is 'under the hood'. It provides a way to superimpose data, stacked Standard Model processes and overlay new physics processes. Data/MC ratio plots and error bands around the nominal SM histogram can be drawn as well. Canvases are written with regular 'luminosity normalized' plots (SM MC normalized to the data luminosity) are written, as well as 'area normalized' plots (SM MC normalized to the total number of events in data); both in linear and log scale. Additional user-specified texts can be written on the canvases.
+The MultiSamplePlot class may seem a rather complicated class code-wise. Nevertheless, it is flexible enough for most user cases, such that it is normally not needed to understand what is 'under the hood'. It provides a way to superimpose data, stacked Standard Model processes and overlay new physics processes. Data/MC ratio plots and error bands around the nominal SM histogram can be drawn as well. Canvases are written with regular 'luminosity normalized' plots (SM MC normalized to the data luminosity) are written, as well as 'area normalized' plots (SM MC normalized to the total number of events in data); both in linear and log scale. Additional user-specified texts can be written on the canvases.
 
 ### Using the class in a TopTree analysis macro
 
