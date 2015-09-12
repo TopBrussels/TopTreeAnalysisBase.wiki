@@ -61,7 +61,9 @@ Both options are supported for historical reasons, eventually only one standardi
 The boolean ErrorBandAroundTotalInput only make sense if dosystfile = false in temp->setErrorBandFile(errorbandfile,dosystfile), so only for option 1 above. It indicates if the error band should be displayed around the nominal SM that was used to calculate the shifts. Setting the boolean to false would be the usual thing to do. Setting the boolean to true however, means that you take this error band and put it around the total SM MC that you happen to run on in your current run (can be e.g. the nominal but scaled with an additional factor, and hence the error band would get shifted along).
 
 
-### Some features of the class one has to take into account to understand what is plotted
+### Class conventions
+
+Here are some features the user should now in order to understand what to plot.
 
 - 'Real data' should be specified in the xml file with name starting with "Data", "data" or "DATA". This is an identifier that will be recognized in the class to display it as black dots with error bars, and superimposed to the stacked MC
 - other SM MC (or data-driven estimations) can be named as you wish, and will be stacked on top of each other. The "title" in the dataset configuration in the xml file will be the one shown in the legend. Important: all samples with the exact same "title", whatever their "names", will be merged together and get one legend entry. In this way you can group for example the different single top samples into one single-top entry. Note that this merging is only done on the canvas, the histograms in the MSPlot output root file are unmerged.
